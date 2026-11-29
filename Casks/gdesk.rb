@@ -7,7 +7,7 @@ cask "gdesk" do
   desc "Native macOS desktop app for Google Workspace"
   homepage "https://github.com/epaxpax/gdesk"
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "GDesk.app"
 
