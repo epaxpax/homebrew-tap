@@ -1,6 +1,6 @@
 cask "gdesk" do
-  version "0.4.0"
-  sha256 "6cf9f88ebf1bd7e3cdd08f9eb201e319724642afe905b50020b6138e695aedea"
+  version "0.4.1"
+  sha256 "32d3a02a75ecfed837992a8d54cea2935dfb3e8665f2e9d78ab18a3408a1bb47"
 
   url "https://github.com/epaxpax/gdesk/releases/download/v#{version}/GDesk-#{version}.zip"
   name "GDesk"
