@@ -1,0 +1,26 @@
+name: Cask style
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: brew style
+        run: brew style Casks/*.rb
+      - name: Release assets reachable
+        run: |
+          for f in Casks/*.rb; do
+            url=$(ruby -e 'src = File.read(ARGV[0]); v = src[/version "([^"]+)"/, 1]; u = src[/url "([^"]+)"/, 1]; puts u.gsub("\#{version}", v)' "$f")
+            echo "$f -> $url"
+            curl -fsSIL -o /dev/null "$url"
+          done
