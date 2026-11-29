@@ -4,17 +4,19 @@ cask "gdesk" do
 
   url "https://github.com/epaxpax/gdesk/releases/download/v#{version}/GDesk-#{version}.zip"
   name "GDesk"
-  desc "Native macOS desktop app for Google Workspace"
+  desc "Native desktop app for Google Workspace"
   homepage "https://github.com/epaxpax/gdesk"
 
   depends_on macos: :tahoe
 
   app "GDesk.app"
 
-  caveats <<~EOS
-    GDesk is not notarized. On first launch, allow it in System Settings > Privacy & Security,
-    or run: xattr -dr com.apple.quarantine /Applications/GDesk.app
-  EOS
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/GDesk.app"],
+        writable_paths: ["GDesk.app"],
+        writable_base:  :appdir
+  end
 
   zap trash: [
     "~/Library/Caches/hu.falcsik.gdesk",
