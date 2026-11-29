@@ -9,14 +9,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: style-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   style:
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
+
       - name: brew style
         run: brew style Casks/*.rb
+
       - name: Release assets reachable
         run: |
           for f in Casks/*.rb; do
